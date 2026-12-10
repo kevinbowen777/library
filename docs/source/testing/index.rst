@@ -38,25 +38,31 @@ The following sessions are available to run via ``nox``:
     * coverage-3.12 -> Build JSON coverage report.
     * coverage-3.13 -> Build JSON coverage report.
     * coverage-3.14 -> Build JSON coverage report.
+    * coverage-3.15 -> Build JSON coverage report.
     - docs-3.12 -> Build the documentation.
     - docs-3.13 -> Build the documentation.
     - docs-3.14 -> Build the documentation.
+    - docs-3.15 -> Build the documentation.
     * lint-3.12 -> Lint using ruff.
     * lint-3.13 -> Lint using ruff.
     * lint-3.14 -> Lint using ruff.
+    * lint-3.15 -> Lint using ruff.
     - pyright-3.12 -> Run pyright type checker.
     - pyright-3.13 -> Run pyright type checker.
     - pyright-3.14 -> Run pyright type checker.
+    - pyright-3.15 -> Run pyright type checker.
     * audit-3.12 -> Scan dependencies for insecure packages.
     * audit-3.13 -> Scan dependencies for insecure packages.
     * audit-3.14 -> Scan dependencies for insecure packages.
+    * audit-3.15 -> Scan dependencies for insecure packages.
     * tests-3.12 -> Run the test suite.
     * tests-3.13 -> Run the test suite.
     * tests-3.14 -> Run the test suite.
+    * tests-3.15 -> Run the test suite.
 
     sessions marked with * are selected, sessions marked with - are skipped.
 
-The ``audit``, ``lint``, ``coverage``, and ``tests`` are enabled to be run with ``nox -s tests``. Generating documentation, (e.g. ``nox -s docs-3.14``) need to be run explicitly.
+The ``audit``, ``lint``, ``coverage``, and ``tests`` are enabled to be run with ``nox -s tests``. Generating documentation, (e.g. ``nox -s docs-3.15``) need to be run explicitly.
 
 Below are some example of ``nox`` commands run locally:
 
@@ -64,10 +70,10 @@ Below are some example of ``nox`` commands run locally:
 
    $ nox --list-sessions
    $ nox
-   $ nox -s docs-3.14
+   $ nox -s docs-3.15
    $ nox -rs lint-3.13  (Use the 'r' flag to reuse existing session)
    $ nox -s coverage-3.12
-   $ nox -s pyright-3.14
+   $ nox -s pyright-3.15
    $ nox -s audit  (will run tests against all available Python versions)
    $ nox -s tests
 
