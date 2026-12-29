@@ -1,4 +1,4 @@
-from django.contrib.auth.models import AbstractUser, Group  # noqa: F401
+from django.contrib.auth.models import AbstractUser, Group  # ruff: ignore[unused-import]
 from django.db import models
 from django.urls import reverse
 from django_countries.fields import CountryField

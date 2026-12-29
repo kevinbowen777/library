@@ -103,7 +103,7 @@ class LoanedBookInstancesByUserListViewTest(TestCase):
         self.assertRedirects(response, "/accounts/login/?next=/catalog/mybooks/")
 
     def test_logged_in_uses_correct_template(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(reverse("my-borrowed"))
@@ -119,7 +119,7 @@ class LoanedBookInstancesByUserListViewTest(TestCase):
         )
 
     def test_only_borrowed_books_in_list(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(reverse("my-borrowed"))
@@ -161,7 +161,7 @@ class LoanedBookInstancesByUserListViewTest(TestCase):
             copy.status = "o"
             copy.save()
 
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(reverse("my-borrowed"))
@@ -181,7 +181,7 @@ class LoanedBookInstancesByUserListViewTest(TestCase):
             copy.status = "o"
             copy.save()
 
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(reverse("my-borrowed"))
@@ -220,7 +220,7 @@ class RenewBookInstancesViewTest(TestCase):
 
         # Create a book
         test_author = Author.objects.create(first_name="John", last_name="Smith")
-        test_genre = Genre.objects.create(name="Fantasy")  # noqa:F841
+        test_genre = Genre.objects.create(name="Fantasy")  # ruff: ignore[unused-variable]
         test_language = Language.objects.create(name="English")
         test_book = Book.objects.create(
             title="Book Title",
@@ -267,7 +267,7 @@ class RenewBookInstancesViewTest(TestCase):
         self.assertTrue(response.url.startswith("/accounts/login/"))
 
     def test_forbidden_if_logged_in_but_not_correct_permission(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(
@@ -279,7 +279,7 @@ class RenewBookInstancesViewTest(TestCase):
         self.assertEqual(response.status_code, 403)
 
     def test_logged_in_with_permission_borrowed_book(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(
@@ -294,7 +294,7 @@ class RenewBookInstancesViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_logged_in_with_permission_another_users_borrowed_book(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(
@@ -309,7 +309,7 @@ class RenewBookInstancesViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_uses_correct_template(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(
@@ -324,7 +324,7 @@ class RenewBookInstancesViewTest(TestCase):
         self.assertTemplateUsed(response, "catalog/book_renew_librarian.html")
 
     def test_form_renewal_date_initially_has_date_three_weeks_in_future(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(
@@ -383,7 +383,7 @@ class RenewBookInstancesViewTest(TestCase):
         """
 
     def test_redirects_to_all_borrowed_book_list_on_success(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         valid_date_in_future = datetime.date.today() + datetime.timedelta(weeks=2)
@@ -400,7 +400,7 @@ class RenewBookInstancesViewTest(TestCase):
         import uuid
 
         test_uid = uuid.uuid4()  # unlikely UID to match our bookinstance!
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(
@@ -429,7 +429,7 @@ class AuthorCreateViewTest(TestCase):
         test_user2.save()
 
         # Create an author
-        test_author = Author.objects.create(  # noqa:F841
+        test_author = Author.objects.create(  # ruff: ignore[unused-variable]
             first_name="John", last_name="Smith"
         )
 
@@ -438,21 +438,21 @@ class AuthorCreateViewTest(TestCase):
         self.assertRedirects(response, "/accounts/login/?next=/catalog/author/create/")
 
     def test_forbidden_if_logged_in_but_not_correct_permission(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser1", password="1X<ISRUkw+tuK"
         )
         response = self.client.get(reverse("author-create"))
         self.assertEqual(response.status_code, 403)
 
     def test_logged_in_with_permission(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(reverse("author-create"))
         self.assertEqual(response.status_code, 200)
 
     def test_uses_correct_template(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(reverse("author-create"))
@@ -460,7 +460,7 @@ class AuthorCreateViewTest(TestCase):
         self.assertTemplateUsed(response, "catalog/author_create.html")
 
     def test_form_date_of_birth_initially_set_to_expected_date(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.get(reverse("author-create"))
@@ -472,7 +472,7 @@ class AuthorCreateViewTest(TestCase):
         self.assertEqual(response_date, expected_initial_date)
 
     def test_redirects_to_detail_view_on_success(self):
-        login = self.client.login(  # noqa:F841
+        login = self.client.login(  # ruff: ignore[unused-variable]
             username="testuser2", password="2HJ1vRV0Z&3iD"
         )
         response = self.client.post(
